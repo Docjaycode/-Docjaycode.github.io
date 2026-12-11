@@ -15,7 +15,7 @@ The finished static website and PWA are in `www/`. To preview them locally, run 
 
 ## Install the Android app
 
-Every update to the `fitout-launch` branch builds an installable debug APK through GitHub Actions. Open the repository's **Actions** tab, select **FITOUT Android APK**, open the latest successful run, and download the `fitout-android-debug` artifact. Unzip it and install `app-debug.apk` on an Android phone. GitHub keeps each APK artifact for 30 days.
+Every update to the `fitout-launch` branch builds and publishes a versioned Android feedback release. Download `app-debug.apk` and `app-debug.apk.sha256` from [FITOUT Releases](https://github.com/Docjaycode/docjaycode.github.io/releases). The checksum file can verify the downloaded APK with `sha256sum --check app-debug.apk.sha256`.
 
 The app uses the existing responsive FITOUT interface inside a native Android shell. It is a feedback build for direct installation and is not a Google Play Store release.
 
