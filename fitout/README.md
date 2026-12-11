@@ -1,16 +1,45 @@
 # FITOUT
 
-FITOUT is a responsive, installable personal styling app. The working frontend includes a local digital wardrobe, wardrobe-based outfit matching, a daily outfit edit, a calendar planner, saved looks, style inspiration, and city-based weather lookup.
+FITOUT is a responsive personal styling app with an Android package and an installable web app. The free feedback build keeps wardrobe, profile, saved looks, wishlist, and planner data on the device.
 
-## Run it
+## Run the free web build
 
-The project has no package install step. With Node.js 18 or later installed, run:
+Install Node.js 24 or later, then run:
 
-```powershell
-node server.js
+```sh
+npm ci
+npm run build
 ```
 
-Then open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+The finished static website and PWA are in `www/`. To preview them locally, run `npx -y firebase-tools@latest emulators:start --only hosting` and open [http://127.0.0.1:5000](http://127.0.0.1:5000).
+
+## Install the Android app
+
+Every update to the `fitout-launch` branch builds an installable debug APK through GitHub Actions. Open the repository's **Actions** tab, select **FITOUT Android APK**, open the latest successful run, and download the `fitout-android-debug` artifact. Unzip it and install `app-debug.apk` on an Android phone. GitHub keeps each APK artifact for 30 days.
+
+The app uses the existing responsive FITOUT interface inside a native Android shell. It is a feedback build for direct installation and is not a Google Play Store release.
+
+To build locally with Android Studio installed:
+
+```sh
+npm ci
+npm run build
+npx cap add android
+npm run assets:android
+npx cap sync android
+```
+
+Then open the generated `android/` project in Android Studio and build its debug APK.
+
+## Publish the free website
+
+The FITOUT project uses classic Firebase Hosting on the free Spark plan. After `npm ci` and `npm run build`, publish the static `www/` folder with:
+
+```sh
+npx -y firebase-tools@latest deploy --only hosting --project fitout-style-2026
+```
+
+This produces a `fitout-style-2026.web.app` website with HTTPS and PWA installation support. Do not switch this project to App Hosting or enable billing for this feedback build.
 
 ## What works in this build
 
@@ -68,18 +97,6 @@ The project includes a Dockerfile for Node hosting that supports container deplo
 6. Enable HTTPS and configure the host's health check to `GET /api/health`.
 
 The app listens on the host-provided `PORT` and `HOST`; the container defaults to `0.0.0.0:10000`.
-
-## Deploy to Firebase App Hosting
-
-The repository includes `apphosting.yaml`, a Node 22 `package.json`, and a lockfile. Firebase App Hosting supports apps with custom Node start scripts, though its preconfigured framework support focuses on Next.js and Angular. App Hosting requires the Blaze pay-as-you-go plan; keep a billing account owner's approval and a budget in place before enabling it. The included configuration keeps a single instance and scales it to zero when idle.
-
-1. Connect the FITOUT source repository to Firebase App Hosting, use the repository root and `main` branch, and set the backend id to `fitout`.
-2. Create or select a Firestore database in Firebase. App Hosting supplies the project configuration and a server identity; grant that identity the minimum Firestore data access needed to read/write `fitoutPrivateTokens`.
-3. Add `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, and `FASHN_API_KEY` as server secrets in the Firebase environment settings. Add `PINTEREST_REDIRECT_URI` using the final Firebase HTTPS app URL plus `/api/pinterest/callback`; register that exact URL in the Pinterest developer app.
-4. Add approved retailer feed URLs to the server environment as `FITOUT_BRAND_FEEDS` JSON.
-5. Confirm `/api/health` returns `{ "ok": true }`, then test Pinterest authorization and the FASHN try-on after the secrets are configured.
-
-On App Hosting, FITOUT stores encrypted-in-transit Pinterest token records in Firestore instead of the short-lived container filesystem. FITOUT uses signed, expiring OAuth and try-on state, so callbacks and results survive a container restart. Local runs continue to keep Pinterest tokens in `.fitout-private/`.
 
 ## Integration boundary
 

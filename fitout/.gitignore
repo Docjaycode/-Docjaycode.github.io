@@ -2,6 +2,9 @@
 .env.*
 .fitout-private/
 node_modules/
+www/
+android/
+.fitout-tooling/
 .firebase/
 firebase-debug.log
 firestore-debug.log

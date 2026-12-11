@@ -1,0 +1,9 @@
+{
+  "appId": "com.docjaycode.fitout",
+  "appName": "FITOUT",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
+

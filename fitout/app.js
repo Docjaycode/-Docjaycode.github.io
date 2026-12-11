@@ -1622,8 +1622,8 @@
     const names = [...selectedTryOnItems].map(itemById).filter(Boolean).map(item => item.name || item.category);
     const configured = feedIntegrationStatus.available && feedIntegrationStatus.tryOn?.configured;
     if (!configured) {
-      const detail = !feedIntegrationStatus.available ? "Open FITOUT through the Node server, then connect a FASHN API key on the server." : "Add FASHN_API_KEY to the FITOUT server environment. Keep the key private; it is never sent to the browser.";
-      showModal("Connect realistic try-on", "FITOUT needs the FASHN garment-transfer service to generate an on-body image.", `<div class="profile-note" style="padding:15px"><p>${escapeHTML(detail)}</p><p>Your selected photo and clothing images are still only in this browser. Nothing has been sent.</p></div>`, `<button class="button button-light" data-action="close-modal">Back to fitting room</button><button class="button button-primary" data-view="profile">${icon("info")} View setup status</button>`);
+      const detail = !feedIntegrationStatus.available ? "Realistic garment transfer is not included in this free preview. It needs a separate FASHN service and API key." : "Add FASHN_API_KEY to the FITOUT server environment. Keep the key private; it is never sent to the browser.";
+      showModal("Realistic try-on setup", "FITOUT can arrange wardrobe pieces into a complete outfit preview. A photo-based on-body image needs a garment-transfer service.", `<div class="profile-note" style="padding:15px"><p>${escapeHTML(detail)}</p><p>Your selected photo and clothing images are still only in this app. Nothing has been sent.</p></div>`, `<button class="button button-light" data-action="close-modal">Back to fitting room</button><button class="button button-primary" data-view="profile">${icon("info")} View setup status</button>`);
       return;
     }
     showModal("Generate this look?", "FITOUT will send your selected images to FASHN for realistic garment transfer.", `<div class="profile-note" style="padding:15px"><p><strong>${names.length} wardrobe ${names.length === 1 ? "piece" : "pieces"}:</strong> ${escapeHTML(names.join(", "))}</p><p>Your person photo and selected clothing photos will leave this device only if you continue. FASHN processes them for the run, then deletes the input images; its generated output may remain on its CDN for up to three days. The result is kept only in this tab unless you save it.</p><p>Generation uses FASHN credits. FITOUT requests one balanced 1k look; the provider may perform extra image steps, so the credit use can vary.</p></div>`, `<button class="button button-light" data-action="close-modal">Cancel</button><button class="button button-primary" data-action="generate-tryon">${icon("sparkles")} Send images and generate</button>`);
@@ -2174,6 +2174,10 @@
   }
 
   async function installApp() {
+    if (window.Capacitor?.isNativePlatform?.()) {
+      showToast("FITOUT is installed on this device.");
+      return;
+    }
     if (!installPrompt) {
       showToast("Use your browser menu to add FITOUT to your home screen.");
       return;

@@ -7,8 +7,19 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node --check server.js && node --check app.js",
+    "build:web": "node scripts/build-web.mjs",
+    "assets:pwa": "capacitor-assets generate --assetPath assets-pwa --pwa --pwaManifestPath www/manifest.webmanifest --pwaNoAppleFetch",
+    "assets:android": "capacitor-assets generate --assetPath assets-android --android --androidProject android",
+    "build": "node --check server.js && node --check app.js && node scripts/build-web.mjs && capacitor-assets generate --assetPath assets-pwa --pwa --pwaManifestPath www/manifest.webmanifest --pwaNoAppleFetch && node scripts/fix-pwa-manifest.mjs",
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.1.1"
   }
 }
 
