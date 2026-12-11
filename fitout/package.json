@@ -1,0 +1,14 @@
+{
+  "name": "fitout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FITOUT personal fashion and wardrobe app",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node --check server.js && node --check app.js",
+    "start": "node server.js"
+  }
+}
+

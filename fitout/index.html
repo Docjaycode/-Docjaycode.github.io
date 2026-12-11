@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f6f2" />
+    <meta name="description" content="FITOUT is your personal style companion: a digital wardrobe, thoughtful outfit matches and an easier way to plan what to wear." />
+    <link rel="icon" type="image/svg+xml" href="./assets/fitout-mark.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>FITOUT — Your style, considered</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" data-view="home" aria-label="FITOUT home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4 6.5 8.1v7.2c0 6.1 3.9 10.6 9.5 12.7 5.6-2.1 9.5-6.6 9.5-12.7V8.1L16 4Z" stroke="currentColor" stroke-width="1.7"/><path d="m11 16.2 3.1 3.1 6.9-7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-word">FITOUT<span class="brand-period">.</span><small>YOUR PERSONAL STYLIST</small></span>
+        </a>
+        <div class="sidebar-section-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Primary">
+          <button class="nav-link is-active" data-view="home"><span class="nav-icon" data-icon="home"></span><span>Home</span></button>
+          <button class="nav-link" data-view="wardrobe"><span class="nav-icon" data-icon="wardrobe"></span><span>My wardrobe</span><span class="nav-count" id="wardrobe-count">0</span></button>
+          <button class="nav-link" data-view="stylist"><span class="nav-icon" data-icon="sparkles"></span><span>AI stylist</span><span class="nav-dot"></span></button>
+          <button class="nav-link" data-view="tryon"><span class="nav-icon" data-icon="tryon"></span><span>Virtual try-on</span></button>
+          <button class="nav-link" data-view="explore"><span class="nav-icon" data-icon="compass"></span><span>Explore</span></button>
+          <button class="nav-link" data-view="planner"><span class="nav-icon" data-icon="calendar"></span><span>Outfit planner</span></button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-label">PERSONAL</div>
+        <nav class="primary-nav" aria-label="Personal">
+          <button class="nav-link" data-view="saved"><span class="nav-icon" data-icon="heart"></span><span>Saved &amp; wishlist</span></button>
+          <button class="nav-link" data-view="profile"><span class="nav-icon" data-icon="user"></span><span>My profile</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-sparkle" data-icon="sparkles"></span>
+          <p>Good style starts with what you own.</p>
+          <button class="text-button" data-view="stylist">Find your next look <span aria-hidden="true">↗</span></button>
+        </div>
+        <button class="profile-mini" data-view="profile" aria-label="Open profile">
+          <span class="avatar" id="sidebar-avatar">A</span>
+          <span class="profile-mini-copy"><strong id="sidebar-name">Alex Morgan</strong><small>My style space</small></span>
+          <span class="profile-more" data-icon="more"></span>
+        </button>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <main class="main-column">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>My style space</span><span class="crumb-slash">/</span><strong id="crumb-current">Home</strong></div>
+          <div class="topbar-actions">
+            <div class="search-camera-group">
+              <label class="search-box" for="global-search"><span data-icon="search"></span><input type="search" id="global-search" placeholder="Search your wardrobe" autocomplete="off" /><kbd>⌘ K</kbd></label>
+              <button class="icon-button camera-scan-button" type="button" data-action="open-qr-scanner" aria-label="Scan a clothing QR code" title="Scan a clothing QR code"><span data-icon="camera"></span></button>
+            </div>
+            <div class="search-results" id="search-results" hidden></div>
+            <button class="icon-button weather-shortcut" id="weather-shortcut" aria-label="Set weather location"><span data-icon="cloud"></span></button>
+            <button class="icon-button notification-button" id="notification-button" aria-label="Notifications"><span data-icon="bell"></span><i></i></button>
+            <button class="top-avatar" data-view="profile" id="top-avatar" aria-label="Open profile">A</button>
+          </div>
+        </header>
+        <div class="notification-popover" id="notification-popover" hidden></div>
+        <section class="view-root" id="view-root" aria-live="polite"></section>
+        <footer class="app-footer"><span>FITOUT <span class="brand-period">.</span> A little more intention, every day.</span><span>Made for your real wardrobe</span></footer>
+      </main>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-link is-active" data-view="home"><span data-icon="home"></span><small>Home</small></button>
+        <button class="mobile-nav-link" data-view="wardrobe"><span data-icon="wardrobe"></span><small>Wardrobe</small></button>
+        <button class="mobile-nav-center" data-view="stylist" aria-label="Open AI stylist"><span data-icon="sparkles"></span></button>
+        <button class="mobile-nav-link" data-view="explore"><span data-icon="compass"></span><small>Explore</small></button>
+        <button class="mobile-nav-link" data-view="planner"><span data-icon="calendar"></span><small>Planner</small></button>
+      </nav>
+    </div>
+
+    <div class="modal-layer" id="modal-layer" hidden></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <input class="visually-hidden" type="file" id="quick-upload" accept="image/*" multiple />
+    <script src="./assets/jsQR.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+

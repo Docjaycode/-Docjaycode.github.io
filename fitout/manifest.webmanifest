@@ -1,0 +1,11 @@
+{
+  "name": "FITOUT — Your style, considered",
+  "short_name": "FITOUT",
+  "description": "Your wardrobe, personal style matches and outfit planner.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#f8f6f2",
+  "icons": [{ "src": "./assets/fitout-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+

@@ -1,0 +1,10 @@
+.env
+.env.*
+.fitout-private
+.git
+.gitignore
+node_modules
+outputs
+work
+README.md
+

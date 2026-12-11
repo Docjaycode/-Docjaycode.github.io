@@ -1,0 +1,30 @@
+runConfig:
+  minInstances: 0
+  maxInstances: 1
+  concurrency: 10
+  cpu: 1
+  memoryMiB: 512
+
+scripts:
+  buildCommand: node --check server.js && node --check app.js
+  runCommand: node server.js
+
+outputFiles:
+  serverApp:
+    include:
+      - server.js
+      - index.html
+      - app.js
+      - styles.css
+      - sw.js
+      - manifest.webmanifest
+      - assets
+
+env:
+  - variable: HOST
+    value: 0.0.0.0
+  - variable: FITOUT_USE_FIRESTORE
+    value: "true"
+  - variable: FITOUT_TRYON_MAX_PER_HOUR
+    value: "20"
+
